@@ -22,6 +22,7 @@ const usage = `cronbeat — a dead man's switch for cron jobs
 usage:
   cronbeat serve [flags]                    run the server
   cronbeat run --url <ping-url> -- cmd ...  run a command and report to cronbeat
+  cronbeat health                           exit 0 if the server here answers (a container health check)
   cronbeat version
 `
 
@@ -35,6 +36,8 @@ func main() {
 		os.Exit(serveCmd(os.Args[2:]))
 	case "run":
 		os.Exit(runCmd(os.Args[2:]))
+	case "health":
+		os.Exit(healthCmd())
 	case "version":
 		fmt.Println(version)
 	default:
